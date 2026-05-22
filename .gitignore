@@ -1,0 +1,56 @@
+# ── Secrets (never commit) ───────────────────────────────────────────────────
+.env
+llm_gateway/.env
+
+# ── Python / uv ──────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+.uv/
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# ── Agent runtime state ───────────────────────────────────────────────────────
+state/
+
+# ── MCP sandbox & usage logs ──────────────────────────────────────────────────
+sandbox/*
+!sandbox/.gitkeep
+usage.json
+
+# ── LLM Gateway databases & local venv ───────────────────────────────────────
+llm_gateway/**/gateway_v*.db
+llm_gateway/**/.venv/
+
+# ── OS / IDE ─────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ── Logs & temp ──────────────────────────────────────────────────────────────
+*.log
+.cache/
+tmp/
+temp/
+
+# Crawl4ai / browser artifacts (if created during fetch_url)
+.crawl4ai/

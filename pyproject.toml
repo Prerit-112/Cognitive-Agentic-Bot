@@ -1,0 +1,32 @@
+[project]
+name = "cognitive-agent"
+version = "0.1.0"
+description = "Four-layer cognitive agent (Memory, Perception, Decision, Action)"
+requires-python = ">=3.11"
+dependencies = [
+    # Core agent dependencies
+    "pydantic>=2.6",
+    "httpx>=0.27",
+    "python-dotenv>=1.0",
+
+    # MCP client + server (stdio transport)
+    "mcp[cli]>=1.0",
+
+    # MCP server tool dependencies (mcp_server.py) — see requirements.txt
+    "tavily-python>=0.3",  # PyPI name; import as: from tavily import TavilyClient
+    "ddgs>=6.0",           # DuckDuckGo fallback for web_search
+    "crawl4ai>=0.4",       # fetch_url — headless Chromium via Playwright
+    "playwright>=1.40",    # browser binaries: uv run crawl4ai-setup
+
+    # LLM Gateway V3 (already in llm_gateway/llm_gatewayV3/requirements.txt)
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "jsonschema>=4.21",
+]
+
+[tool.uv]
+package = false
+# Run the gateway server and the agent from the same virtual environment.
+# Gateway:  uv run llm_gateway/llm_gatewayV3/main.py
+# Agent:    uv run agent.py "query"
+# Cleanup:  uv run agent.py --clean

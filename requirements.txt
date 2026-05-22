@@ -1,0 +1,23 @@
+# Cognitive agent — install with:  uv sync   (preferred)
+# or:  pip install -r requirements.txt
+#
+# PyPI name          → import name used in code
+# tavily-python      → tavily
+# ddgs               → ddgs
+# crawl4ai           → crawl4ai
+
+pydantic>=2.6
+httpx>=0.27
+python-dotenv>=1.0
+mcp[cli]>=1.0
+
+# MCP server (mcp_server.py)
+tavily-python>=0.3
+ddgs>=6.0
+crawl4ai>=0.4
+playwright>=1.40
+
+# LLM Gateway V3
+fastapi>=0.110
+uvicorn[standard]>=0.27
+jsonschema>=4.21
